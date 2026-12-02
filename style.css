@@ -48,10 +48,16 @@ header {
     text-align: center;
 }
 
+/* Навігація у світлій темі */
 nav a {
-    color: white;
+    color: #1e293b;
     text-decoration: none;
     margin: 0 12px;
+}
+
+/* Навігація у темній темі */
+.dark-theme nav a {
+    color: #8ab4f8;
 }
 
 main {
