@@ -15,6 +15,24 @@
 
     <header>
         <h1>Владислав Скожепа</h1>
+        <button id="theme-toggle" type="button">Змінити тему</button>
+        <button id="open-modal" type="button">Відкрити форму</button>
+
+<div id="modal" class="modal">
+    <div class="modal-content">
+        <button id="close-modal" type="button">Закрити</button>
+
+        <form id="contact-form">
+            <label for="user-name">Ваше ім'я</label>
+            <input
+                type="text"
+                id="user-name"
+                placeholder="Наприклад, Олена"
+            >
+            <button type="submit">Надіслати</button>
+        </form>
+    </div>
+</div>
 
         
 <nav>
@@ -40,6 +58,8 @@
 
 <section id="projects">
     <h2>Мої проєкти</h2>
+    <ul id="projects-list"></ul>
+</section>
 
     
 <div class="projects-container">
@@ -72,6 +92,6 @@
     <footer>
         <p>© 2026 Владислав Скожепа</p>
     </footer>
-
+<script src="script.js"></script>
 </body>
 </html>

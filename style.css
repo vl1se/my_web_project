@@ -148,3 +148,96 @@ button:focus {
     outline: 3px solid #000;
     outline-offset: 2px;
 }
+/* Темна тема */
+.dark-theme {
+    background-color: #111;
+    color: #fff;
+}
+
+/* Посилання в темній темі */
+.dark-theme a {
+    color: #8ab4f8;
+}
+
+/* Виділення активних елементів */
+.dark-theme a:focus,
+.dark-theme button:focus {
+    outline-color: #fff;
+}
+/* Текст у темній темі */
+.dark-theme p,
+.dark-theme li,
+.dark-theme .project-card {
+    color: #fff;
+}
+
+/* Темний фон карток проєктів */
+.dark-theme .project-card {
+    background-color: #1e293b;
+}
+/* Повноцінна темна тема */
+.dark-theme {
+    background-color: #111827;
+    color: #f9fafb;
+}
+
+.dark-theme header,
+.dark-theme nav,
+.dark-theme main,
+.dark-theme section,
+.dark-theme footer {
+    background-color: #111827;
+    color: #f9fafb;
+}
+
+.dark-theme h1,
+.dark-theme h2,
+.dark-theme h3,
+.dark-theme p,
+.dark-theme li {
+    color: #f9fafb;
+}
+
+/* Картки проєктів */
+.dark-theme .project-card {
+    background-color: #1e293b;
+    color: #f9fafb;
+}
+
+.dark-theme .project-card h3,
+.dark-theme .project-card p {
+    color: #f9fafb;
+}
+
+/* Посилання */
+.dark-theme a {
+    color: #8ab4f8;
+}
+
+/* Кнопки */
+.dark-theme button {
+    color: #fff;
+    background-color: #334155;
+}
+/* Модальне вікно */
+.modal {
+    display: none;
+}
+
+.modal.is-open {
+    display: flex;
+    position: fixed;
+    inset: 0;
+    align-items: center;
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 1000;
+}
+
+.modal-content {
+    background: #fff;
+    color: #111;
+    padding: 1.5rem;
+    border-radius: 8px;
+    width: min(90%, 28rem);
+}
