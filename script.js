@@ -1,19 +1,68 @@
 console.log("JS connected!");
 
-const myProjects = [
-    { id: 1, title: "Моє портфоліо", tech: "HTML/CSS" },
-    { id: 2, title: "AlgoBot", tech: "Python" },
-    { id: 3, title: "Веброзробка", tech: "HTML/CSS/JavaScript" }
+const projects = [
+    { id: 1, title: "Сайт-візитка", tech: "HTML/CSS" },
+    { id: 2, title: "Todo App", tech: "JavaScript" },
+    { id: 3, title: "Портфоліо", tech: "HTML/CSS/JS" }
 ];
+// Функція створення HTML-картки проєкту
+function createProjectCard(project) {
+    return `
+        <article class="project-card">
+            <h3>${project.title}</h3>
+            <p>${project.tech}</p>
+        </article>
+    `;
+}
+console.log(createProjectCard(projects[0]));
 
 // Перевірка даних у консолі
-console.log(myProjects[0]);
-console.log(myProjects[0].title);
+console.log(projects[0]);
+console.log(projects[0].title);
 // Знаходимо список на сторінці
 const list = document.querySelector('#projects-list');
+// Знаходимо контейнер для карток
+const container = document.querySelector('#projects-container');
+// Знаходимо поле пошуку
+const searchInput = document.querySelector('#search-input');
+// Функція відображення проєктів
+function renderProjects(list) {
+    if (!container) return;
 
+    container.innerHTML = '';
+
+    list.forEach(project => {
+        container.innerHTML += createProjectCard(project);
+    });
+}
+// Пошук проєктів
+if (searchInput) {
+    searchInput.addEventListener('input', () => {
+        const value = searchInput.value.trim().toLowerCase();
+
+        const filtered = projects.filter(project =>
+            project.title.toLowerCase().includes(value)
+        );
+
+        renderProjects(filtered);
+    });
+}
+// Функція відображення проєктів через map()
+function renderProjects(list) {
+    if (!container) return;
+
+    if (list.length === 0) {
+        container.innerHTML = '<p class="empty">Нічого не знайдено</p>';
+        return;
+    }
+
+    container.innerHTML = list
+        .map(project => createProjectCard(project))
+        .join('');
+}
+renderProjects(projects);
 if (list) {
-    myProjects.forEach(project => {
+    projects.forEach(project => {
         const li = document.createElement('li');
 
         li.textContent = project.title + " (" + project.tech + ")";
